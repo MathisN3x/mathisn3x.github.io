@@ -1,0 +1,37 @@
+title: "Mathis Billa"
+description: "Math, computer science, research, and other stuff."
+url: "https://mathisn3x.github.io"
+baseurl: ""
+
+markdown: kramdown
+highlighter: rouge
+permalink: pretty
+
+collections:
+  notes:
+    output: true
+    permalink: /notes/:name/
+  writing:
+    output: true
+    permalink: /writing/:name/
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+  - scope:
+      path: ""
+      type: notes
+    values:
+      layout: note
+  - scope:
+      path: ""
+      type: writing
+    values:
+      layout: writing
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
