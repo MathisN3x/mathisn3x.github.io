@@ -7,6 +7,5 @@ tags:
   - beginnings
 draft: false
 ---
-A personal website does not need to be loud. I want this space to be a quiet place for ideas, questions, mathematical observations, and things worth keeping.
 
 Some thoughts deserve more than a disappearing timeline.
