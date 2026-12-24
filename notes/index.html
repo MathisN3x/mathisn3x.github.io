@@ -1,0 +1,32 @@
+---
+layout: default
+title: Notes
+description: Short notes, fragments, and ideas.
+permalink: /notes/
+---
+<section class="page-intro">
+  <p class="eyebrow">THE NOTEBOOK</p>
+  <h1>Notes<span class="period">.</span></h1>
+  <p>Short thoughts, observations, questions, and fragments worth keeping. They stay here until I decide otherwise.</p>
+</section>
+
+{% assign visible_notes = site.notes | where_exp: "note", "note.draft != true" | sort: "date" | reverse %}
+{% if visible_notes.size > 0 %}
+  <section class="note-list full-note-list">
+    {% for note in visible_notes %}
+      <article class="note-row">
+        <time datetime="{{ note.date | date_to_xmlschema }}">{{ note.date | date: "%d %B %Y" }}</time>
+        <div class="note-row-content">
+          <h2><a href="{{ note.url | relative_url }}">{{ note.title | escape }}</a></h2>
+          {% if note.description %}<p>{{ note.description | escape }}</p>{% endif %}
+          {% if note.tags and note.tags.size > 0 %}
+            <div class="tag-list">{% for tag in note.tags %}<span>{{ tag }}</span>{% endfor %}</div>
+          {% endif %}
+        </div>
+        <span class="row-arrow">↗</span>
+      </article>
+    {% endfor %}
+  </section>
+{% else %}
+  <p class="empty-state">Nothing here yet.</p>
+{% endif %}

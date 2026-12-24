@@ -1,0 +1,14 @@
+---
+layout: default
+---
+<article class="article-page">
+  <a class="back-link" href="{{ '/notes/' | relative_url }}">← All notes</a>
+  <header class="article-header">
+    <p class="eyebrow">NOTE · {{ page.date | date: "%d %B %Y" }}</p>
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.tags and page.tags.size > 0 %}
+      <div class="tag-list">{% for tag in page.tags %}<span>{{ tag }}</span>{% endfor %}</div>
+    {% endif %}
+  </header>
+  <div class="prose">{{ content }}</div>
+</article>

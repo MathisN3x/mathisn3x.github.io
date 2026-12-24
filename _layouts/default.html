@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff" id="theme-color">
+  <script>
+    (function () {
+      var theme;
+      try { theme = localStorage.getItem('reading-theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.dataset.theme = theme;
+      document.getElementById('theme-color').content = theme === 'dark' ? '#181818' : '#ffffff';
+    })();
+  </script>
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <title>{% if page.title %}{{ page.title | escape }} — {% endif %}Mathis Billa</title>
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="site-shell">
+    <header class="site-header">
+      <a class="wordmark" href="{{ '/' | relative_url }}">Mathis Billa<span>.</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} class="active" aria-current="page"{% endif %}>Home</a>
+        <a href="{{ '/notes/' | relative_url }}"{% if page.url contains '/notes' %} class="active" aria-current="page"{% endif %}>Notes</a>
+        <a href="{{ '/writing/' | relative_url }}"{% if page.url contains '/writing' %} class="active" aria-current="page"{% endif %}>Writing</a>
+        <a href="{{ '/about/' | relative_url }}"{% if page.url contains '/about' %} class="active" aria-current="page"{% endif %}>About</a>
+        <button type="button" id="theme-toggle" aria-label="Switch color theme">Dark mode</button>
+      </nav>
+    </header>
+    <main id="main-content">{{ content }}</main>
+    <footer class="site-footer"><span>© {{ site.time | date: "%Y" }} Mathis Billa</span><a href="{{ '/' | relative_url }}">Back to the top ↑</a></footer>
+  </div>
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var button = document.getElementById('theme-toggle');
+      function updateLabel() {
+        var dark = root.dataset.theme === 'dark';
+        button.textContent = dark ? 'Light mode' : 'Dark mode';
+        button.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+        document.getElementById('theme-color').content = dark ? '#181818' : '#ffffff';
+      }
+      updateLabel();
+      button.addEventListener('click', function () {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('reading-theme', root.dataset.theme); } catch (e) {}
+        updateLabel();
+      });
+    })();
+  </script>
+</body>
+</html>

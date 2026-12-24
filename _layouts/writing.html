@@ -1,0 +1,15 @@
+---
+layout: default
+---
+<article class="article-page">
+  <a class="back-link" href="{{ '/writing/' | relative_url }}">← All writing</a>
+  <header class="article-header">
+    {% if page.date %}<p class="eyebrow">ARTICLE · {{ page.date | date: "%d %B %Y" }}</p>{% else %}<p class="eyebrow">ARTICLE</p>{% endif %}
+    <h1>{{ page.title | escape }}</h1>
+    {% if page.description %}<p class="article-description">{{ page.description | escape }}</p>{% endif %}
+    {% if page.tags and page.tags.size > 0 %}
+      <div class="tag-list">{% for tag in page.tags %}<span>{{ tag }}</span>{% endfor %}</div>
+    {% endif %}
+  </header>
+  <div class="prose">{{ content }}</div>
+</article>
